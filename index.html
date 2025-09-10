@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulsetrek - Global Manufacturing Ecosystem</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #ffffff;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: transparent;
+      padding: 15px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: absolute;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: bold;
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .logo img {
+      width: 150px;
+      margin-right: 8px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 50px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: black;
+      font-weight: 800;
+      font-size: 22px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffcc00;
+    }
+
+    .btn-enquire {
+      background: #0d1b2a;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .btn-enquire:hover {
+      background: #1b2f4a;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url("globa-background.jpg") 
+        no-repeat center center;
+      background-size: cover;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 120px 60px;
+      flex-wrap: wrap;
+      min-height: 100vh;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 42px;
+      font-weight: bold;
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .hero-text .buttons a {
+      display: inline-block;
+      margin-right: 15px;
+      padding: 12px 22px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: white;
+      color: #004080;
+    }
+
+    .btn-primary:hover {
+      background: #002b5c;
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: #004080;
+      border: 2px solid #004080;
+    }
+
+    .btn-secondary:hover {
+      background: #002b5c;
+      color: #fff;
+    }
+
+    /* Hero Graphic */
+    .hero-graphic {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 30px;
+    }
+
+    .hero-graphic img {
+      max-width: 380px;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Features Section */
+    .features-section {
+      background: #153d77;
+      text-align: center;
+      padding: 100px 60px;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .features-section h3 {
+      font-size: 14px;
+      color: #a3d900;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+    }
+
+    .features-section h1 {
+      font-size: 36px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .features-section h4 {
+      font-size: 16px;
+      color: #a3d900;
+      margin-bottom: 50px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: #0e2f42;
+      padding: 30px;
+      border-radius: 12px;
+      color: #fff;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0px 6px 15px rgba(0,0,0,0.3);
+    }
+
+    .feature-card img {
+      width: 50px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #a3d900;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      color: #ddd;
+      line-height: 1.5;
+    }
+
+    /* Portable Section */
+    .portable-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 50px;
+      padding: 100px 60px;
+      flex-wrap: wrap;
+    }
+
+    .portable-text {
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .portable-text h3 {
+      font-size: 14px;
+      color: #555;
+      background: #d6d6ff;
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .portable-text h1 {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .portable-text p {
+      font-size: 16px;
+      margin-bottom: 20px;
+      color: #444;
+    }
+
+    .btn-know {
+      background: #6f72ff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .portable-img {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .portable-img img {
+      max-width: 420px;
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    /* Business Model Section */
+    .business-model {
+      text-align: center;
+      padding: 80px 40px;
+    }
+
+    .business-model h1 {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 50px;
+    }
+
+    .business-boxes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .business-card {
+      flex: 1;
+      min-width: 250px;
+      max-width: 320px;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      color: #fff;
+    }
+
+    .business-card h2 {
+      margin-bottom: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .green { background: #1abc9c; }
+    .orange { background: #f39c12; }
+    .blue { background: #3498db; }
+
+    .business-card img {
+      max-width: 200px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    /* Video Thumbnail Section */
+    
+    .video-section {
+        position: relative;
+        width: 100%;
+        height: 100vh; /* Fullscreen height */
+        overflow: hidden;
+    }
+
+    .video-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Makes image cover fullscreen */
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 80px;
+  color: white;
+  background: rgba(0,0,0,0.6);
+  border-radius: 50%;
+  padding: 25px 35px;
+  cursor: pointer;
+}
+    /* Video Modal */
+    .video-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .video-modal iframe {
+      width: 80%;
+      height: 70%;
+      border: none;
+      border-radius: 8px;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      header {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav ul {
+        gap: 15px;
+        margin: 10px 0;
+      }
+
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 80px 30px;
+      }
+
+      .hero-text {
+        max-width: 100%;
+      }
+
+      .hero-graphic {
+        margin-top: 40px;
+      }
+
+      .features-section {
+        padding: 70px 30px;
+      }
+
+      .portable-section {
+        flex-direction: column;
+        padding: 60px 30px;
+        text-align: center;
+      }
+
+      .portable-img {
+        margin-top: 20px;
+      }
+
+      .business-boxes {
+        flex-direction: column;
+      }
+
+      .video-modal iframe {
+        width: 95%;
+        height: 60%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="LOGO-768x603 (1).png" alt="logo">
+      Pulsetrek
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Industries</a></li>
+        <li><a href="#">Company</a></li>
+        <li><a href="#">Resources Center</a></li>
+      </ul>
+    </nav>
+    <a href="#" class="btn-enquire">Enquire Now</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Pulsar Industries <br> A Global Manufacturing Ecosystem</h1>
+      <p>50 distributed global manufacturing locations empowering industries worldwide.</p>
+      <div class="buttons">
+        <a href="#" class="btn-primary">Explore Solutions</a>
+        <a href="#" class="btn-secondary">Partner With Us</a>
+      </div>
+    </div>
+    <div class="hero-graphic">
+      <img src="icon-graphic.png" alt="Global Manufacturing Graphic">
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <h3>Your Commercial BESS Expert</h3>
+    <h1>Improve Efficiency, Drive Sustainability,<br> Increase Profitability</h1>
+    <h4>Proven, Future-Proof BESS Technology</h4>
+
+    <div class="features">
+      <div class="feature-card">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/gear.png" alt="Software Icon">
+        <h2>Efficient Software Operation</h2>
+        <p>Remote asset management for reporting, control, and power intelligence.</p>
+      </div>
+      <div class="feature-card">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/battery.png" alt="System Icon">
+        <h2>Versatile System Integration</h2>
+        <p>Seamlessly integrate the POWRBANK BESS with any power source for versatility.</p>
+      </div>
+      <div class="feature-card">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/fork-lift.png" alt="Power Icon">
+        <h2>Portable Power Solution</h2>
+        <p>Move and operate in diverse environments with the compact BESS, POWRBANK.</p>
+      </div>
+      <div class="feature-card">
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/cloud.png" alt="CO2 Icon">
+        <h2>Quiet, CO2 Emission-Free</h2>
+        <p>Enjoy extended hours free from noise and air pollution.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reliable Portable Power Section -->
+  <section class="portable-section">
+    <div class="portable-text">
+      <h3>About Pulsetrek</h3>
+      <h1>Reliable Portable Power Solutions</h1>
+      <p>Pulsetrek delivers advanced portable battery and energy storage systems designed for industries, events, and remote sites. With zero emissions and intelligent design, our solutions ensure consistent, quiet, and eco-friendly power supply for every need.</p>
+      <p>Built with cutting-edge technology and durable engineering, Pulsetrek stands for performance, reliability, and sustainability in modern power systems.</p>
+      <a href="#" class="btn-know">Know More</a>
+    </div>
+    <div class="portable-img">
+      <img src="3rd page image.webp" alt="Portable Power System">
+    </div>
+  </section>
+
+  <!-- Business Model Section -->
+  <section class="business-model">
+    <h1>Pulsar Industries Global Business Model</h1>
+    <div class="business-boxes">
+      <div class="business-card green">
+        <h2>Contract Manufacturing</h2>
+        <img src="IOCN-1.png" alt="Contract Logos">
+      </div>
+      <div class="business-card orange">
+        <h2>Pulsar Product Manufacturing</h2>
+        <img src="ICON-2.png" alt="Pulse and Trek">
+      </div>
+      <div class="business-card blue">
+        <h2>Global Partner Manufacturing</h2>
+        <img src="MEMO.png" alt="Global Partners">
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Thumbnail Section -->
+  <section class="video-section">
+    <div class="video-thumbnail" onclick="openVideo()">
+      <img src="pulse-trekbackground-1024x683.webp" alt="Pulsetrek Thumbnail">
+      <div class="play-button">&#9658;</div>
+    </div>
+  </section>
+
+  <!-- Video Modal -->
+  <div class="video-modal" id="videoModal">
+    <span class="close-btn" onclick="closeVideo()">&times;</span>
+    <iframe id="videoFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+  </div>
+
+  <script>
+    function openVideo() {
+      document.getElementById("videoModal").style.display = "flex";
+      document.getElementById("videoFrame").src = "https://www.youtube.com/embed/XHOmBV4js_E?autoplay=1";
+    }
+
+    function closeVideo() {
+      document.getElementById("videoModal").style.display = "none";
+      document.getElementById("videoFrame").src = "";
+    }
+  </script>
+
+</body>
+</html>
